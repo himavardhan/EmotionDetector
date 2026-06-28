@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Emotion Detector</title>
+</head>
+<body>
+  <h1>Emotion Detector</h1>
+  <form method="POST" action="/emotion" id="emotion-form">
+    <label for="text">Text</label><br />
+    <textarea name="emotiontext" id="text" rows="5" cols="60">I hate school. School is bad 3.</textarea><br />
+    <button type="submit">Predict Emotion</button>
+  </form>
+  <pre id="result"></pre>
+
+  <script>
+    const form = document.getElementById("emotion-form");
+    const result = document.getElementById("result");
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      result.textContent = "Loading...";
+      const text = document.getElementById("text").value;
+      const res = await fetch("/emotion", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text })
+      });
+      const data = await res.json();
+      result.textContent = JSON.stringify(data, null, 2);
+    });
+  </script>
+</body>
+</html>
